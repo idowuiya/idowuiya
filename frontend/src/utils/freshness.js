@@ -9,8 +9,15 @@ export const getDaysUntilExpiry = (expirationDate) => {
   return diff;
 };
 
-export const getExpiryLabel = (expirationDate) => {
+export const getExpiryLabel = (expirationDate, t) => {
   const days = getDaysUntilExpiry(expirationDate);
+  if (t) {
+    if (days < 0) return t('expiredAgo', Math.abs(days));
+    if (days === 0) return t('today');
+    if (days === 1) return t('tomorrow');
+    return t('daysLeft', days);
+  }
+  // Fallback (no translator passed)
   if (days < 0) return `Expired ${Math.abs(days)}d ago`;
   if (days === 0) return 'Today';
   if (days === 1) return 'Tomorrow';

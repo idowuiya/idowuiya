@@ -2,8 +2,8 @@ import React from 'react';
 import FoodIcon from './FoodIcon';
 import ItemActions from './ItemActions';
 import { getDaysUntilExpiry, getExpiryLabel, getFreshnessPercent, getFreshnessColor } from '../../utils/freshness';
+import { useTranslation } from '../../i18n/LanguageContext';
 
-// Replaces nested ternary
 const getLabelTone = (days) => {
   if (days < 0) return 'text-rose-400';
   if (days <= 0) return 'text-orange-300';
@@ -12,8 +12,9 @@ const getLabelTone = (days) => {
 };
 
 const ItemRow = ({ item, onUse, onDiscard, onDelete }) => {
+  const { t } = useTranslation();
   const days = getDaysUntilExpiry(item.expirationDate);
-  const label = getExpiryLabel(item.expirationDate);
+  const label = getExpiryLabel(item.expirationDate, t);
   const percent = getFreshnessPercent(item.addedDate, item.expirationDate);
   const color = getFreshnessColor(percent);
   const labelTone = getLabelTone(days);

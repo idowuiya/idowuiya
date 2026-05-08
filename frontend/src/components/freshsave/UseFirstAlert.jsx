@@ -1,7 +1,9 @@
 import React from 'react';
 import { Zap, X } from 'lucide-react';
+import { useTranslation } from '../../i18n/LanguageContext';
 
 const UseFirstAlert = ({ items, onDismiss }) => {
+  const { t } = useTranslation();
   if (!items || items.length === 0) return null;
   const names = items.slice(0, 3).map((i) => i.name);
 
@@ -12,9 +14,9 @@ const UseFirstAlert = ({ items, onDismiss }) => {
           <Zap className="w-4 h-4 text-amber-300" />
         </div>
         <div className="flex-1 min-w-0">
-          <div className="text-sm font-semibold text-amber-200">Use first</div>
+          <div className="text-sm font-semibold text-amber-200">{t('useFirstTitle')}</div>
           <div className="text-sm text-amber-100/80 truncate">
-            {names.join(', ')} — use these soon to prevent waste
+            {names.join(', ')} — {t('useFirstDesc')}
           </div>
         </div>
         <div className="hidden md:flex items-center gap-1">
@@ -24,7 +26,7 @@ const UseFirstAlert = ({ items, onDismiss }) => {
         </div>
         <button
           onClick={onDismiss}
-          aria-label="Dismiss"
+          aria-label={t('dismiss')}
           className="w-8 h-8 rounded-lg flex items-center justify-center text-amber-200/70 hover:text-amber-100 hover:bg-amber-500/10 transition-colors"
         >
           <X className="w-4 h-4" />
