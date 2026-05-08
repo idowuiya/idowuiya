@@ -1,16 +1,22 @@
 import React from 'react';
-import { Check, Trash2, X } from 'lucide-react';
 import FoodIcon from './FoodIcon';
+import ItemActions from './ItemActions';
 import { getDaysUntilExpiry, getExpiryLabel, getFreshnessPercent, getFreshnessColor } from '../../utils/freshness';
+
+// Replaces nested ternary
+const getLabelTone = (days) => {
+  if (days < 0) return 'text-rose-400';
+  if (days <= 0) return 'text-orange-300';
+  if (days <= 3) return 'text-amber-300';
+  return 'text-emerald-300';
+};
 
 const ItemRow = ({ item, onUse, onDiscard, onDelete }) => {
   const days = getDaysUntilExpiry(item.expirationDate);
   const label = getExpiryLabel(item.expirationDate);
   const percent = getFreshnessPercent(item.addedDate, item.expirationDate);
   const color = getFreshnessColor(percent);
-
-  const labelTone =
-    days < 0 ? 'text-rose-400' : days <= 0 ? 'text-orange-300' : days <= 3 ? 'text-amber-300' : 'text-emerald-300';
+  const labelTone = getLabelTone(days);
 
   return (
     <div className="group flex items-center gap-4 p-3 rounded-xl border border-emerald-900/40 bg-emerald-950/30 hover:bg-emerald-950/50 hover:border-emerald-700/40 transition-colors">
@@ -35,29 +41,7 @@ const ItemRow = ({ item, onUse, onDiscard, onDelete }) => {
         </div>
       </div>
 
-      <div className="flex items-center gap-1.5 shrink-0">
-        <button
-          onClick={() => onUse(item.id)}
-          title="Mark as used"
-          className="w-9 h-9 rounded-lg flex items-center justify-center bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-600/30 hover:border-emerald-500/60 text-emerald-300 transition-colors"
-        >
-          <Check className="w-4 h-4" />
-        </button>
-        <button
-          onClick={() => onDiscard(item.id)}
-          title="Discard (wasted)"
-          className="w-9 h-9 rounded-lg flex items-center justify-center bg-amber-500/10 hover:bg-amber-500/20 border border-amber-600/30 hover:border-amber-500/60 text-amber-300 transition-colors"
-        >
-          <Trash2 className="w-4 h-4" />
-        </button>
-        <button
-          onClick={() => onDelete(item.id)}
-          title="Delete"
-          className="w-9 h-9 rounded-lg flex items-center justify-center bg-rose-500/10 hover:bg-rose-500/20 border border-rose-600/30 hover:border-rose-500/60 text-rose-300 transition-colors"
-        >
-          <X className="w-4 h-4" />
-        </button>
-      </div>
+      <ItemActions id={item.id} onUse={onUse} onDiscard={onDiscard} onDelete={onDelete} />
     </div>
   );
 };
