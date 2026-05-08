@@ -1,17 +1,26 @@
-import "./App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import FreshSave from "./pages/FreshSave";
-import { LanguageProvider } from "./i18n/LanguageContext";
+import React from 'react';
+import './App.css';
+import { LanguageProvider } from './i18n/LanguageContext';
+import { AppProvider, useApp } from './state/AppContext';
+
+import AuthScreen from './screens/AuthScreen';
+import OnboardScreen from './screens/OnboardScreen';
+import MainApp from './screens/MainApp';
+
+const Router = () => {
+  const { state } = useApp();
+  if (!state.authed) return <AuthScreen />;
+  if (!state.onboarded) return <OnboardScreen />;
+  return <MainApp />;
+};
 
 function App() {
   return (
     <div className="App">
       <LanguageProvider>
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<FreshSave />} />
-          </Routes>
-        </BrowserRouter>
+        <AppProvider>
+          <Router />
+        </AppProvider>
       </LanguageProvider>
     </div>
   );

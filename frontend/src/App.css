@@ -1,25 +1,66 @@
+/* FreshSave v4 Pro custom styles - dark theme matching mockup */
+
 .App {
   min-height: 100vh;
 }
 
-/* Custom scrollbar */
-.scrollbar-thin::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-.scrollbar-thin::-webkit-scrollbar-track {
-  background: transparent;
-}
-.scrollbar-thin::-webkit-scrollbar-thumb {
-  background: rgba(16, 185, 129, 0.25);
-  border-radius: 3px;
-}
-.scrollbar-thin::-webkit-scrollbar-thumb:hover {
-  background: rgba(16, 185, 129, 0.5);
+:root {
+  --fs-bg: #0E0F11;
+  --fs-surface: #17191D;
+  --fs-surface2: #1E2026;
+  --fs-surface3: #252830;
+  --fs-border: #2C2F38;
+  --fs-border2: #363A45;
+  --fs-text: #F0F1F3;
+  --fs-muted: #7A7F8E;
+  --fs-muted2: #4A4E5A;
+  --fs-green: #22C55E;
+  --fs-green-bg: #0F2A1A;
+  --fs-green-border: #1A4A2A;
+  --fs-amber: #F59E0B;
+  --fs-amber-bg: #2A1F0A;
+  --fs-amber-border: #4A360A;
+  --fs-red: #EF4444;
+  --fs-red-bg: #2A0F0F;
+  --fs-red-border: #4A1A1A;
+  --fs-blue: #3B82F6;
+  --fs-purple: #A855F7;
+  --fs-purple-bg: #1A0F2A;
 }
 
-/* Selection color */
-::selection {
-  background: rgba(16, 185, 129, 0.3);
-  color: #ecfdf5;
+body {
+  background: var(--fs-bg);
+  color: var(--fs-text);
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
 }
+
+/* Scrollbar */
+.fs-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.fs-scroll::-webkit-scrollbar-track { background: transparent; }
+.fs-scroll::-webkit-scrollbar-thumb { background: rgba(122, 127, 142, 0.25); border-radius: 3px; }
+.fs-scroll::-webkit-scrollbar-thumb:hover { background: rgba(122, 127, 142, 0.5); }
+
+/* Selection */
+::selection { background: rgba(34, 197, 94, 0.3); color: #ecfdf5; }
+
+/* Animations */
+@keyframes fs-pulse-red { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes fs-ai-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+@keyframes fs-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes fs-scan { 0% { top: 20%; } 50% { top: 75%; } 100% { top: 20%; } }
+
+.fs-tl-red { animation: fs-pulse-red 1.4s infinite; }
+.fs-ai-dot { animation: fs-ai-pulse 2s infinite; }
+.fs-blink-cursor { animation: fs-blink 0.7s infinite; display: inline-block; width: 2px; height: 13px; background: var(--fs-green); vertical-align: middle; margin-left: 2px; }
+.fs-scan-line { animation: fs-scan 2s ease-in-out infinite; }
+
+/* Toggle switch */
+.fs-toggle { width: 38px; height: 21px; background: var(--fs-surface3); border-radius: 11px; cursor: pointer; position: relative; transition: background 0.2s; flex-shrink: 0; border: 1px solid var(--fs-border); }
+.fs-toggle.on { background: var(--fs-green); border-color: var(--fs-green); }
+.fs-toggle-knob { width: 17px; height: 17px; background: #fff; border-radius: 50%; position: absolute; top: 1px; left: 1px; transition: left 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.fs-toggle.on .fs-toggle-knob { left: 19px; }
+
+/* Hide number input arrows */
+.fs-no-spin::-webkit-outer-spin-button,
+.fs-no-spin::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.fs-no-spin { -moz-appearance: textfield; }

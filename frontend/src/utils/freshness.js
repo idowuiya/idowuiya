@@ -1,66 +1,55 @@
-// Freshness utilities
+// Food expiry / freshness utilities
 
-export const getDaysUntilExpiry = (expirationDate) => {
+export const dateAfter = (n) => {
+  const d = new Date();
+  d.setDate(d.getDate() + n);
+  return d.toISOString().split('T')[0];
+};
+
+export const daysLeft = (expiryISO) => {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  const exp = new Date(expirationDate);
+  const exp = new Date(expiryISO);
   exp.setHours(0, 0, 0, 0);
-  const diff = Math.ceil((exp - today) / (1000 * 60 * 60 * 24));
-  return diff;
+  return Math.round((exp - today) / 86400000);
 };
 
-export const getExpiryLabel = (expirationDate, t) => {
-  const days = getDaysUntilExpiry(expirationDate);
-  if (t) {
-    if (days < 0) return t('expiredAgo', Math.abs(days));
-    if (days === 0) return t('today');
-    if (days === 1) return t('tomorrow');
-    return t('daysLeft', days);
+export const expiryStatus = (expiryISO) => {
+  const d = daysLeft(expiryISO);
+  if (d <= 1) return 'urgent';
+  if (d <= 4) return 'soon';
+  return 'good';
+};
+
+export const expiryLabel = (expiryISO, t) => {
+  const d = daysLeft(expiryISO);
+  if (d < 0) return t ? t('expExpired', Math.abs(d)) : `Expired ${Math.abs(d)}d ago`;
+  if (d === 0) return t ? t('expToday') : 'Use today!';
+  if (d === 1) return t ? t('expTomorrow') : 'Tomorrow';
+  if (d <= 4) return t ? t('expDaysShort', d) : `${d}d left`;
+  return t ? t('expDays', d) : `${d} days`;
+};
+
+export const freshnessScore = (item) => {
+  return Math.max(0, Math.min(100, Math.round((daysLeft(item.expiry) / item.maxDays) * 100)));
+};
+
+export const freshnessColor = (score) => {
+  if (score >= 70) return '#22C55E';
+  if (score >= 35) return '#F59E0B';
+  return '#EF4444';
+};
+
+export const guessEmoji = (name) => {
+  const lookups = {
+    milk: '🥛', yog: '🫙', bread: '🍞', apple: '🍎', chick: '🍗', meat: '🥩',
+    egg: '🥚', carrot: '🥕', spin: '🥬', cheese: '🧀', tom: '🍅', broc: '🥦',
+    rice: '🍚', pasta: '🍝', salm: '🐟', butter: '🧈', onion: '🧅',
+    garlic: '🧄', potato: '🥔', cucum: '🥒', lent: '🫘',
+  };
+  const n = (name || '').toLowerCase();
+  for (const [key, emoji] of Object.entries(lookups)) {
+    if (n.includes(key)) return emoji;
   }
-  // Fallback (no translator passed)
-  if (days < 0) return `Expired ${Math.abs(days)}d ago`;
-  if (days === 0) return 'Today';
-  if (days === 1) return 'Tomorrow';
-  return `${days} days left`;
-};
-
-export const getFreshnessPercent = (addedDate, expirationDate) => {
-  const added = new Date(addedDate).getTime();
-  const exp = new Date(expirationDate).getTime();
-  const now = Date.now();
-  if (now <= added) return 100;
-  if (now >= exp) return 0;
-  const total = exp - added;
-  const left = exp - now;
-  return Math.max(0, Math.min(100, (left / total) * 100));
-};
-
-export const getStatusFromDays = (days) => {
-  if (days < 0) return 'wasted';
-  if (days <= 0) return 'use-today';
-  if (days <= 3) return 'expiring';
-  return 'fresh';
-};
-
-export const getFreshnessColor = (percent) => {
-  if (percent > 60) return '#22c55e'; // green
-  if (percent > 30) return '#eab308'; // yellow
-  if (percent > 10) return '#f97316'; // orange
-  return '#ef4444'; // red
-};
-
-export const formatDateInput = (dateStr) => {
-  // Convert yyyy-mm-dd to dd.mm.yyyy
-  if (!dateStr) return '';
-  const [y, m, d] = dateStr.split('-');
-  return `${d}.${m}.${y}`;
-};
-
-export const parseDateInput = (str) => {
-  // dd.mm.yyyy -> yyyy-mm-dd
-  if (!str) return '';
-  const parts = str.split('.');
-  if (parts.length !== 3) return '';
-  const [d, m, y] = parts;
-  return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+  return '🥘';
 };

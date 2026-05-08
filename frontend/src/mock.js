@@ -1,95 +1,65 @@
-// Mock data for FreshSave
+// Mock data for FreshSave v4
 
-const today = new Date();
-const iso = (offsetDays) => {
-  const d = new Date(today);
-  d.setDate(d.getDate() + offsetDays);
-  return d.toISOString().slice(0, 10);
+export const EMOJIS = {
+  Spinach: '🥬', Milk: '🥛', Eggs: '🥚', Chicken: '🍗', Tomatoes: '🍅',
+  Yogurt: '🫙', Cheese: '🧀', Carrots: '🥕', Bread: '🍞', Apples: '🍎',
+  Broccoli: '🥦', Rice: '🍚', Pasta: '🍝', Salmon: '🐟', Butter: '🧈',
+  Onions: '🧅', Garlic: '🧄', Potatoes: '🥔', Cucumber: '🥒', Lentils: '🫘',
 };
 
-export const initialItems = [
-  { id: '1', name: 'Spinach', icon: 'leaf', quantity: '1 bag', addedDate: iso(-3), expirationDate: iso(0), category: 'vegetables', price: 2.49 },
-  { id: '2', name: 'Milk', icon: 'milk', quantity: '1 L', addedDate: iso(-5), expirationDate: iso(1), category: 'dairy', price: 1.29 },
-  { id: '3', name: 'Bread', icon: 'wheat', quantity: '1 loaf', addedDate: iso(-2), expirationDate: iso(2), category: 'bakery', price: 2.89 },
-  { id: '4', name: 'Chicken Breast', icon: 'drumstick', quantity: '500 g', addedDate: iso(-1), expirationDate: iso(3), category: 'meat', price: 6.49 },
-  { id: '5', name: 'Apples', icon: 'apple', quantity: '6 pcs', addedDate: iso(-2), expirationDate: iso(9), category: 'fruits', price: 3.49 },
-  { id: '6', name: 'Yogurt', icon: 'milk', quantity: '4 pcs', addedDate: iso(-3), expirationDate: iso(11), category: 'dairy', price: 4.99 },
-  { id: '7', name: 'Carrots', icon: 'carrot', quantity: '500 g', addedDate: iso(-4), expirationDate: iso(14), category: 'vegetables', price: 1.79 },
-  { id: '8', name: 'Eggs', icon: 'egg', quantity: '10 pcs', addedDate: iso(-7), expirationDate: iso(17), category: 'dairy', price: 3.29 },
-  { id: '9', name: 'Cheese', icon: 'cheese', quantity: '200 g', addedDate: iso(-9), expirationDate: iso(21), category: 'dairy', price: 5.49 },
-  { id: '10', name: 'Tomatoes', icon: 'tomato', quantity: '4 pcs', addedDate: iso(-2), expirationDate: iso(4), category: 'vegetables', price: 2.19 },
+// Barcode database (mocked)
+export const BARCODE_DB = {
+  '5000112546415': { name: 'Organic Spinach 250g', emoji: '🥬', qtyNum: 250, qtyUnit: 'g', cat: 'Produce', days: 4 },
+  '4056489641926': { name: 'Free-range Eggs ×6', emoji: '🥚', qtyNum: 6, qtyUnit: 'pcs', cat: 'Dairy', days: 14 },
+  '7613035766808': { name: 'Greek Yogurt 500g', emoji: '🫙', qtyNum: 500, qtyUnit: 'g', cat: 'Dairy', days: 10 },
+  '8410188100429': { name: 'Whole Milk 1L', emoji: '🥛', qtyNum: 1, qtyUnit: 'L', cat: 'Dairy', days: 5 },
+  '4008400201337': { name: 'Broccoli 400g', emoji: '🥦', qtyNum: 400, qtyUnit: 'g', cat: 'Produce', days: 6 },
+  '5000232070054': { name: 'Cheddar Cheese 200g', emoji: '🧀', qtyNum: 200, qtyUnit: 'g', cat: 'Dairy', days: 18 },
+  '3017620425035': { name: 'Sourdough Bread', emoji: '🍞', qtyNum: 1, qtyUnit: 'loaf', cat: 'Bakery', days: 3 },
+  '4009233005715': { name: 'Salmon Fillet 300g', emoji: '🐟', qtyNum: 300, qtyUnit: 'g', cat: 'Meat', days: 2 },
+};
+
+// Generate fresh seed data with relative dates
+export const seedFridge = () => {
+  const today = new Date();
+  const dA = (n) => {
+    const d = new Date(today);
+    d.setDate(d.getDate() + n);
+    return d.toISOString().split('T')[0];
+  };
+  return [
+    { id: 1, name: 'Spinach',  qtyNum: 1,   qtyUnit: 'bag',  cat: 'Produce', expiry: dA(1),  emoji: '🥬', maxDays: 7 },
+    { id: 2, name: 'Milk',     qtyNum: 1,   qtyUnit: 'L',    cat: 'Dairy',   expiry: dA(2),  emoji: '🥛', maxDays: 7 },
+    { id: 3, name: 'Eggs',     qtyNum: 6,   qtyUnit: 'pcs',  cat: 'Dairy',   expiry: dA(8),  emoji: '🥚', maxDays: 21 },
+    { id: 4, name: 'Chicken',  qtyNum: 400, qtyUnit: 'g',    cat: 'Meat',    expiry: dA(3),  emoji: '🍗', maxDays: 5 },
+    { id: 5, name: 'Tomatoes', qtyNum: 4,   qtyUnit: 'pcs',  cat: 'Produce', expiry: dA(5),  emoji: '🍅', maxDays: 10 },
+    { id: 6, name: 'Yogurt',   qtyNum: 500, qtyUnit: 'g',    cat: 'Dairy',   expiry: dA(12), emoji: '🫙', maxDays: 14 },
+    { id: 7, name: 'Cheese',   qtyNum: 200, qtyUnit: 'g',    cat: 'Dairy',   expiry: dA(15), emoji: '🧀', maxDays: 30 },
+    { id: 8, name: 'Carrots',  qtyNum: 500, qtyUnit: 'g',    cat: 'Produce', expiry: dA(20), emoji: '🥕', maxDays: 30 },
+    { id: 9, name: 'Bread',    qtyNum: 1,   qtyUnit: 'loaf', cat: 'Bakery',  expiry: dA(2),  emoji: '🍞', maxDays: 7 },
+    { id: 10, name: 'Apples',  qtyNum: 4,   qtyUnit: 'pcs',  cat: 'Produce', expiry: dA(10), emoji: '🍎', maxDays: 21 },
+    { id: 11, name: 'Broccoli',qtyNum: 1,   qtyUnit: 'head', cat: 'Produce', expiry: dA(4),  emoji: '🥦', maxDays: 7 },
+    { id: 12, name: 'Rice',    qtyNum: 1,   qtyUnit: 'kg',   cat: 'Pantry',  expiry: dA(300),emoji: '🍚', maxDays: 365 },
+  ];
+};
+
+export const initialShopping = [
+  { id: 1, name: 'Olive oil', cat: 'Pantry', emoji: '🫒', checked: false },
+  { id: 2, name: 'Lemons', cat: 'Produce', emoji: '🍋', checked: false },
+  { id: 3, name: 'Greek yogurt', cat: 'Dairy', emoji: '🫙', checked: true },
+  { id: 4, name: 'Whole grain pasta', cat: 'Pantry', emoji: '🍝', checked: false },
 ];
 
-export const mockRecipes = [
-  {
-    id: 'r1',
-    title: 'Creamy Spinach Pasta',
-    time: '20 min',
-    difficulty: 'Easy',
-    uses: ['Spinach', 'Milk'],
-    image: 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=400',
-  },
-  {
-    id: 'r2',
-    title: 'French Toast',
-    time: '15 min',
-    difficulty: 'Easy',
-    uses: ['Bread', 'Milk', 'Eggs'],
-    image: 'https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400',
-  },
-  {
-    id: 'r3',
-    title: 'Chicken Salad',
-    time: '25 min',
-    difficulty: 'Medium',
-    uses: ['Chicken Breast', 'Spinach', 'Tomatoes'],
-    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400',
-  },
-  {
-    id: 'r4',
-    title: 'Veggie Omelette',
-    time: '10 min',
-    difficulty: 'Easy',
-    uses: ['Eggs', 'Tomatoes', 'Cheese'],
-    image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400',
-  },
+export const initialNotifications = [
+  { id: 'n1', type: 'danger', icon: '🚨', titleKey: 'notifSpinachTitle', bodyKey: 'notifSpinachBody', time: '2h', unread: true },
+  { id: 'n2', type: 'warning', icon: '⚠️', titleKey: 'notifBreadMilkTitle', bodyKey: 'notifBreadMilkBody', time: '5h', unread: true },
+  { id: 'n3', type: 'success', icon: '🎉', titleKey: 'notifWeeklyTitle', bodyKey: 'notifWeeklyBody', time: '1d', unread: true },
+  { id: 'n4', type: 'info', icon: '📋', titleKey: 'notifDigestTitle', bodyKey: 'notifDigestBody', time: '1d', unread: false },
 ];
 
-export const mockShoppingList = [
-  { id: 's1', name: 'Olive Oil', quantity: '1 bottle', checked: false },
-  { id: 's2', name: 'Onions', quantity: '1 kg', checked: false },
-  { id: 's3', name: 'Pasta', quantity: '500 g', checked: true },
-  { id: 's4', name: 'Garlic', quantity: '1 head', checked: false },
-];
-
-export const mockMealPlan = [
-  { day: 'Mon', breakfast: 'Yogurt & Apples', lunch: 'Chicken Salad', dinner: 'Creamy Spinach Pasta' },
-  { day: 'Tue', breakfast: 'French Toast', lunch: 'Veggie Omelette', dinner: 'Roasted Carrots' },
-  { day: 'Wed', breakfast: 'Eggs & Toast', lunch: 'Tomato Soup', dinner: 'Grilled Chicken' },
-  { day: 'Thu', breakfast: 'Smoothie Bowl', lunch: 'Cheese Sandwich', dinner: 'Pasta Primavera' },
-  { day: 'Fri', breakfast: 'Yogurt Parfait', lunch: 'Spinach Wrap', dinner: 'Stir Fry' },
-  { day: 'Sat', breakfast: 'Pancakes', lunch: 'Salad Bowl', dinner: 'Pizza Night' },
-  { day: 'Sun', breakfast: 'Brunch', lunch: 'Sandwich', dinner: 'Sunday Roast' },
-];
-
-export const mockAlerts = [
-  { id: 'a1', type: 'urgent', title: 'Use Spinach today', desc: 'Spinach expires today. Use it in a recipe!', time: '2h ago' },
-  { id: 'a2', type: 'warning', title: 'Milk expires in 2 days', desc: 'Consider using it for breakfast or baking', time: '5h ago' },
-  { id: 'a3', type: 'info', title: 'Bread will expire soon', desc: '3 days left — make French toast!', time: '1d ago' },
-  { id: 'a4', type: 'success', title: 'Saved €4.50 this week', desc: 'Great job preventing food waste!', time: '2d ago' },
-];
-
-export const mockTrackerData = {
-  weekSaved: 12.45,
-  monthSaved: 47.80,
-  yearSaved: 412.30,
-  itemsUsed: 28,
-  itemsWasted: 3,
-  wasteRate: 9.7,
-  history: [
-    { week: 'W1', saved: 8.20, wasted: 2.10 },
-    { week: 'W2', saved: 11.50, wasted: 1.80 },
-    { week: 'W3', saved: 9.40, wasted: 3.20 },
-    { week: 'W4', saved: 12.45, wasted: 1.50 },
-  ],
+export const TRACKER_HISTORY = {
+  weeks: ['Wk1', 'Wk2', 'Wk3', 'Wk4', 'Wk5', 'Wk6', 'Wk7', 'Wk8'],
+  wasted: [8, 7, 6, 5, 4, 3, 3, 2],
+  used:   [4, 5, 7, 8, 9, 10, 11, 12],
+  saved:  [1.5, 2, 2.5, 3, 3.5, 4.5, 5, 6],
 };
