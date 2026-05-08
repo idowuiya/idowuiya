@@ -144,6 +144,7 @@ async def ai_chat(req: ChatRequest):
 
     session_id = req.session_id or str(uuid.uuid4())
     system = _system_message(req.system, req.lang)
+    text: str = ""
 
     # For simplicity, replay the *prior* user/assistant turns as user-only context.
     # The LlmChat library maintains its own session history once created — but each
@@ -168,6 +169,7 @@ async def ai_single(req: SinglePromptRequest):
 
     session_id = str(uuid.uuid4())
     system = _system_message(req.system, req.lang)
+    text: str = ""
     try:
         text = await _call_llm(session_id, system, [], req.prompt)
     except HTTPException:

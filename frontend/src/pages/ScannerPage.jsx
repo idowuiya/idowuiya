@@ -82,8 +82,8 @@ const ScannerPage = () => {
           {state.scanHistory.length === 0 ? (
             <div className="text-center py-6 text-[var(--fs-muted)] text-sm">{t('noScannedYet')}</div>
           ) : (
-            state.scanHistory.slice(0, 6).map((s, i) => (
-              <div key={i} className="flex items-center gap-2.5 py-2 border-b border-[var(--fs-border)] last:border-b-0 text-xs">
+            state.scanHistory.slice(0, 6).map((s) => (
+              <div key={`${s.code}-${s.time}-${s.name}`} className="flex items-center gap-2.5 py-2 border-b border-[var(--fs-border)] last:border-b-0 text-xs">
                 <span className="text-base">{s.emoji}</span>
                 <span className="flex-1">{s.name}</span>
                 <span className="font-mono text-[10px] text-[var(--fs-muted2)]">···{s.code}</span>

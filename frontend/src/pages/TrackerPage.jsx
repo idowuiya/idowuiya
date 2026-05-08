@@ -95,7 +95,7 @@ const TrackerPage = () => {
             <div className="text-center py-6 text-[var(--fs-muted)] text-sm">{t('noWasteYet')}</div>
           ) : (
             state.wasteLog.map((w, i) => (
-              <div key={i} className="flex items-center gap-2.5 py-2 border-b border-[var(--fs-border)] last:border-b-0 text-xs">
+              <div key={`${w.name}-${i}-${w.time}`} className="flex items-center gap-2.5 py-2 border-b border-[var(--fs-border)] last:border-b-0 text-xs">
                 <span className="text-base">{w.emoji}</span>
                 <span>{w.name}</span>
                 <span className="ml-auto text-[10px] text-[var(--fs-muted2)]">{w.time}</span>

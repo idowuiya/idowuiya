@@ -86,8 +86,8 @@ const SettingsPage = () => {
               </div>
               <div className="text-[11px] font-semibold text-[var(--fs-muted)] uppercase tracking-wider mb-3">{t('whatsIncluded')}</div>
               <div className="space-y-2 mb-5">
-                {[t('planF1'), t('planF2'), t('planF3'), t('planF4'), t('planF5')].map((f, i) => (
-                  <div key={i} className="text-[13px] flex gap-2"><span className="text-[var(--fs-green)]">✓</span>{f}</div>
+                {[t('planF1'), t('planF2'), t('planF3'), t('planF4'), t('planF5')].map((feat) => (
+                  <div key={feat} className="text-[13px] flex gap-2"><span className="text-[var(--fs-green)]">✓</span>{feat}</div>
                 ))}
               </div>
               <div className="flex gap-2 flex-wrap">

@@ -7,27 +7,32 @@ import { expiryLabel } from '../utils/freshness';
 const AIPage = () => {
   const { t, lang } = useTranslation();
   const { state } = useApp();
-  const [messages, setMessages] = useState([{ role: 'assistant', content: t('aiGreeting') }]);
+  const [messages, setMessages] = useState([{ id: 'greet', role: 'assistant', content: t('aiGreeting') }]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [sessionId, setSessionId] = useState(null);
   const scrollRef = useRef(null);
+  const idRef = useRef(0);
+  const nextId = () => `m${++idRef.current}`;
 
   const send = async (text) => {
     const msg = (text || input).trim();
     if (!msg || loading) return;
     setInput('');
-    const updated = [...messages, { role: 'user', content: msg }];
-    setMessages([...updated, { role: 'assistant', content: '' }]);
+    const userMsg = { id: nextId(), role: 'user', content: msg };
+    const placeholderId = nextId();
+    const updated = [...messages, userMsg];
+    setMessages([...updated, { id: placeholderId, role: 'assistant', content: '' }]);
     setLoading(true);
     try {
       const fridgeStr = state.fridge.map((f) => `${f.name}(${expiryLabel(f.expiry, t)})`).join(', ');
       const sys = `You are FreshSave AI. The user's fridge contains: ${fridgeStr}. Be practical, friendly, concise. Reply in ${lang === 'de' ? 'German' : 'English'}. Max 150 words.`;
-      const { text: reply, sessionId: newSid } = await aiChat({ messages: updated, system: sys, lang, sessionId });
+      const apiMessages = updated.map(({ role, content }) => ({ role, content }));
+      const { text: reply, sessionId: newSid } = await aiChat({ messages: apiMessages, system: sys, lang, sessionId });
       setSessionId(newSid);
-      setMessages([...updated, { role: 'assistant', content: reply }]);
+      setMessages([...updated, { id: placeholderId, role: 'assistant', content: reply }]);
     } catch (e) {
-      setMessages([...updated, { role: 'assistant', content: t('aiError') }]);
+      setMessages([...updated, { id: placeholderId, role: 'assistant', content: t('aiError') }]);
     } finally {
       setLoading(false);
       setTimeout(() => { if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight; }, 80);
@@ -54,7 +59,7 @@ const AIPage = () => {
           </div>
           <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-3.5 flex flex-col gap-2.5 fs-scroll">
             {messages.map((m, i) => (
-              <div key={i} className={`max-w-[86%] px-3 py-2.5 rounded-xl text-[13px] leading-relaxed whitespace-pre-wrap ${
+              <div key={m.id} className={`max-w-[86%] px-3 py-2.5 rounded-xl text-[13px] leading-relaxed whitespace-pre-wrap ${
                 m.role === 'user'
                   ? 'bg-[var(--fs-green)] text-[#0A1A0A] self-end'
                   : 'bg-[var(--fs-surface2)] border border-[var(--fs-border)] self-start'
