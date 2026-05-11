@@ -66,12 +66,19 @@ export const ExpiryPill = ({ status, children }) => {
   );
 };
 
-export const TrafficDot = ({ status }) => {
-  const colors = { urgent: 'bg-[var(--fs-red)] fs-tl-red', soon: 'bg-[var(--fs-amber)]', good: 'bg-[var(--fs-green)]' };
-  return (
-    <div className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${colors[status]}`} style={{ boxShadow: status === 'urgent' ? '0 0 6px var(--fs-red)' : status === 'soon' ? '0 0 6px var(--fs-amber)' : '0 0 6px var(--fs-green)' }} />
-  );
+const STATUS_DOT_BG = { urgent: 'bg-[var(--fs-red)] fs-tl-red', soon: 'bg-[var(--fs-amber)]', good: 'bg-[var(--fs-green)]' };
+const STATUS_DOT_SHADOW = {
+  urgent: '0 0 6px var(--fs-red)',
+  soon: '0 0 6px var(--fs-amber)',
+  good: '0 0 6px var(--fs-green)',
 };
+
+export const TrafficDot = ({ status }) => (
+  <div
+    className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${STATUS_DOT_BG[status] || STATUS_DOT_BG.good}`}
+    style={{ boxShadow: STATUS_DOT_SHADOW[status] || STATUS_DOT_SHADOW.good }}
+  />
+);
 
 export const TbButton = ({ variant = 'ghost', children, onClick, type = 'button' }) => {
   const styles = {

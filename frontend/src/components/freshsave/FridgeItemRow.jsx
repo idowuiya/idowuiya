@@ -2,11 +2,18 @@ import React from 'react';
 import { CategoryChip, ExpiryPill, TrafficDot } from './ui';
 import { expiryStatus, expiryLabel, freshnessScore, freshnessColor } from '../../utils/freshness';
 
+const STATUS_STRIPE = {
+  urgent: 'bg-[var(--fs-red)]',
+  soon: 'bg-[var(--fs-amber)]',
+  good: 'bg-[var(--fs-green)]',
+};
+const getStripeClass = (status) => STATUS_STRIPE[status] || STATUS_STRIPE.good;
+
 const FridgeItemRow = ({ item, t, onChangeQty, onSetQty, onUse, onWaste, onRemove }) => {
   const status = expiryStatus(item.expiry);
   const score = freshnessScore(item);
   const color = freshnessColor(score);
-  const stripeColor = status === 'urgent' ? 'bg-[var(--fs-red)]' : status === 'soon' ? 'bg-[var(--fs-amber)]' : 'bg-[var(--fs-green)]';
+  const stripeColor = getStripeClass(status);
 
   return (
     <div className="relative bg-[var(--fs-surface)] border border-[var(--fs-border)] rounded-[14px] px-4 py-3.5 flex items-center gap-3 hover:border-[var(--fs-border2)] hover:bg-[var(--fs-surface2)] transition-colors">

@@ -65,7 +65,14 @@ const InstallPrompt = () => {
   const install = async () => {
     if (!deferred) return;
     deferred.prompt();
-    try { await deferred.userChoice; } catch (e) { /* ignore */ }
+    try {
+      await deferred.userChoice;
+    } catch (err) {
+      if (process.env.NODE_ENV !== 'production') {
+        // eslint-disable-next-line no-console
+        console.warn('[InstallPrompt] userChoice failed:', err);
+      }
+    }
     setDeferred(null);
     setShow(false);
   };
