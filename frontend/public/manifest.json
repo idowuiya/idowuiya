@@ -1,0 +1,24 @@
+{
+  "name": "FreshSave — Smart Food Waste Prevention",
+  "short_name": "FreshSave",
+  "description": "Smart fridge tracker that helps you waste less food and save money.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E0F11",
+  "theme_color": "#22C55E",
+  "lang": "de",
+  "dir": "ltr",
+  "categories": ["food", "lifestyle", "productivity"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Kühlschrank", "short_name": "Fridge", "description": "View your fridge", "url": "/?page=fridge", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Scanner", "short_name": "Scan", "description": "Scan a barcode", "url": "/?page=scanner", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "KI-Assistent", "short_name": "AI", "description": "Ask the AI for recipes", "url": "/?page=ai", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

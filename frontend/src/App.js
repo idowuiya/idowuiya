@@ -6,6 +6,7 @@ import { AppProvider, useApp } from './state/AppContext';
 import AuthScreen from './screens/AuthScreen';
 import OnboardScreen from './screens/OnboardScreen';
 import MainApp from './screens/MainApp';
+import InstallPrompt from './components/InstallPrompt';
 
 const Router = () => {
   const { state } = useApp();
@@ -20,6 +21,7 @@ function App() {
       <LanguageProvider>
         <AppProvider>
           <Router />
+          <InstallPrompt />
         </AppProvider>
       </LanguageProvider>
     </div>
